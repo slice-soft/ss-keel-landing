@@ -1,4 +1,6 @@
 ---
+import { getLangFromUrl, getLocalizedPathname, LANGUAGES_KEYS } from '../i18n/utils'
+
 interface Props {
   title?:       string;
   description?: string;
@@ -8,11 +10,32 @@ interface Props {
 const SITE = 'https://keel-go.dev'
 const DEFAULT_IMAGE = 'https://cdn.slicesoft.dev/banner.png'
 
+const lang = getLangFromUrl(Astro.url)
+
+// Per-locale defaults: /en/ used to ship Spanish title, description and lang.
+const META = {
+  es: {
+    title:       'Keel — Framework Go para APIs REST',
+    description: 'Framework Go con arquitectura modular, documentación OpenAPI automática y código explícito sin magia. Estructura real para proyectos reales.',
+    ogLocale:    'es_CO',
+  },
+  en: {
+    title:       'Keel — Go framework for REST APIs',
+    description: 'Go framework with modular architecture, automatic OpenAPI documentation and explicit code with no magic. Real structure for real projects.',
+    ogLocale:    'en_US',
+  },
+}
+
 const {
-  title = 'Keel — Framework Go para APIs REST',
-  description = 'Framework Go con arquitectura modular, documentación OpenAPI automática y código explícito sin magia. Estructura real para proyectos reales.',
+  title = META[lang].title,
+  description = META[lang].description,
   canonicalURL = new URL(Astro.url.pathname, SITE).href,
 } = Astro.props;
+
+const alternates = LANGUAGES_KEYS.map((code) => ({
+  code,
+  href: new URL(getLocalizedPathname(Astro.url.pathname, code), SITE).href,
+}))
 
 const jsonLd = JSON.stringify({
   '@context': 'https://schema.org',
@@ -36,7 +59,7 @@ const jsonLd = JSON.stringify({
 ---
 
 <!doctype html>
-<html lang="es" data-theme="dark">
+<html lang={lang} data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -44,6 +67,7 @@ const jsonLd = JSON.stringify({
     <title>{title}</title>
 
     <link rel="canonical" href={canonicalURL} />
+    {alternates.map(({ code, href }) => <link rel="alternate" hreflang={code} href={href} />)}
     <link rel="icon" href="https://cdn.slicesoft.dev/marmix.ico" />
     <link rel="sitemap" href="/sitemap-index.xml" />
 
@@ -54,7 +78,7 @@ const jsonLd = JSON.stringify({
     <meta property="og:title"       content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:image"       content={DEFAULT_IMAGE} />
-    <meta property="og:locale"      content="es_CO" />
+    <meta property="og:locale"      content={META[lang].ogLocale} />
 
     <!-- Twitter Card -->
     <meta name="twitter:card"        content="summary_large_image" />
