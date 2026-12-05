@@ -8,7 +8,7 @@ export const addons = [
   { key: 'redis',      name: 'ss-keel-redis',      category: 'Cache',         live: true, slug: '/addons/ss-keel-redis/' },
   { key: 'amqp',       name: 'ss-keel-amqp',       category: 'Messaging',     live: false },
   { key: 'kafka',      name: 'ss-keel-kafka',      category: 'Messaging',     live: false },
-  { key: 'mail',       name: 'ss-keel-mail',       category: 'Communication', live: false },
+  { key: 'mail',       name: 'ss-keel-mail',       category: 'Communication', live: true, slug: '/addons/ss-keel-mail/' },
   { key: 'ws',         name: 'ss-keel-ws',         category: 'Communication', live: false },
   { key: 'storage',    name: 'ss-keel-storage',    category: 'Storage',       live: false },
   { key: 'devpanel',   name: 'ss-keel-devpanel',   category: 'Observability', live: true, slug: '/addons/ss-keel-devpanel/' },
