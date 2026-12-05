@@ -14,3 +14,14 @@ jobs:
     secrets:
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+
+  # Tell Google Search Console about the new build (runs as seo-bot, no stored key).
+  sitemap:
+    needs: deploy
+    if: github.ref == 'refs/heads/main'
+    permissions:
+      id-token: write
+    uses: slice-soft/ss-pipeline/.github/workflows/search-console-sitemap.yml@v0
+    with:
+      property: sc-domain:keel-go.dev
+      sitemap-url: https://keel-go.dev/sitemap-index.xml
