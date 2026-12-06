@@ -1,5 +1,9 @@
 ---
 import { getLangFromUrl, getLocalizedPathname, LANGUAGES_KEYS } from '../i18n/utils'
+// Design system from the package (GitHub Packages), bundled by Vite: tokens, dark theme, styles.
+import '@slice-soft/ss-design-system/css'
+import '@slice-soft/ss-design-system/css/dark'
+import '@slice-soft/ss-design-system/css/styles'
 
 interface Props {
   title?:       string;
@@ -8,7 +12,8 @@ interface Props {
 }
 
 const SITE = 'https://keel-go.dev'
-const DEFAULT_IMAGE = 'https://cdn.slicesoft.dev/banner.png'
+// SliceSoft banner, served locally (the CDN is going away).
+const DEFAULT_IMAGE = new URL('/img/og-banner.png', SITE).href
 
 const lang = getLangFromUrl(Astro.url)
 
@@ -59,7 +64,7 @@ const jsonLd = JSON.stringify({
 ---
 
 <!doctype html>
-<html lang={lang} data-theme="dark">
+<html lang={lang} data-theme="dark" data-style="base">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -68,7 +73,7 @@ const jsonLd = JSON.stringify({
 
     <link rel="canonical" href={canonicalURL} />
     {alternates.map(({ code, href }) => <link rel="alternate" hreflang={code} href={href} />)}
-    <link rel="icon" href="https://cdn.slicesoft.dev/marmix.ico" />
+    <link rel="icon" href="/favicon.ico" />
     <link rel="sitemap" href="/sitemap-index.xml" />
 
     <!-- Open Graph -->
@@ -94,8 +99,6 @@ const jsonLd = JSON.stringify({
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" />
 
-    <!-- Design system tokens (SliceSoft shared) -->
-    <link rel="stylesheet" href="https://cdn.slicesoft.dev/design-system/ss-design-system-v1.0.3/css/_variables.css" />
 
     <!-- Anti-FOUC -->
     <script is:inline>
@@ -108,6 +111,10 @@ const jsonLd = JSON.stringify({
   </head>
   <body>
     <slot />
+    <script>
+      // SliceSoft web components (ss-button, ss-card...). Under Vite import /all, never the loader.
+      import '@slice-soft/ss-stencil-web-components-lib/all'
+    </script>
   </body>
 </html>
 
@@ -118,45 +125,61 @@ const jsonLd = JSON.stringify({
     padding: 0;
   }
 
+  /* Keel brand on top of the design system: blue primary and Inter, in both themes.
+     Moves to a `keel` brand in ss-design-system once it exists. */
+  :root,
+  [data-theme] {
+    --ss-text-fonts-sans: Inter, ui-sans-serif, system-ui, -apple-system, sans-serif;
+    --ss-text-fonts-display: var(--ss-text-fonts-sans);
+    --ss-color-primary: #3b82f6;
+    --ss-color-primary-hover: #2563eb;
+    --ss-color-primary-text: #3b82f6;
+    --ss-color-primary-foreground: #ffffff;
+    --ss-color-ring: #3b82f6;
+  }
+
   :root,
   [data-theme="dark"] {
-    --ss-bg:      #0d1117;
-    --ss-bg-alt:  #0f1724;
-    --ss-card:    #111827;
-    --ss-border:  rgba(255, 255, 255, 0.07);
-    --ss-text:    #f1f5f9;
-    --ss-muted:   #94a3b8;
+    --ss-color-background:      #0d1117;
+    --ss-color-surface-alt:  #0f1724;
+    --ss-color-card:    #111827;
+    --ss-color-border:  rgba(255, 255, 255, 0.07);
+    --ss-color-foreground:    #f1f5f9;
+    --ss-color-muted-foreground:   #94a3b8;
     color-scheme: dark;
   }
 
   [data-theme="light"] {
-    --ss-bg:      #ffffff;
-    --ss-bg-alt:  var(--colors-gray-50, #f8fafc);
-    --ss-card:    #ffffff;
-    --ss-border:  rgba(0, 0, 0, 0.08);
-    --ss-text:    var(--colors-gray-900, #0f172a);
-    --ss-muted:   var(--colors-gray-500, #64748b);
+    --ss-color-background:      #ffffff;
+    --ss-color-surface-alt:  var(--ss-colors-gray-50, #f8fafc);
+    --ss-color-card:    #ffffff;
+    --ss-color-border:  rgba(0, 0, 0, 0.08);
+    --ss-color-foreground:    var(--ss-colors-gray-900, #0f172a);
+    --ss-color-muted-foreground:   var(--ss-colors-gray-500, #64748b);
     color-scheme: light;
   }
+
+  /* Hide web components until they upgrade, so they never flash unstyled. */
+  :not(:defined):not(slot-fb) { visibility: hidden; }
 
   html { scroll-behavior: smooth; }
 
   body {
-    background-color: var(--ss-bg);
-    color: var(--ss-text);
-    font-family: var(--text-fonts-sans, Inter, ui-sans-serif, system-ui, sans-serif);
-    line-height: var(--text-line-heights-normal, 1.5);
+    background-color: var(--ss-color-background);
+    color: var(--ss-color-foreground);
+    font-family: var(--ss-text-fonts-sans);
+    line-height: var(--ss-text-line-heights-normal, 1.5);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     transition:
-      background-color var(--transitions-durations-medium, 300ms),
-      color var(--transitions-durations-medium, 300ms);
+      background-color var(--ss-transitions-durations-medium, 300ms),
+      color var(--ss-transitions-durations-medium, 300ms);
   }
 
   .container {
     max-width: 1100px;
     margin: 0 auto;
-    padding: 0 var(--dimensions-6, 24px);
+    padding: 0 var(--ss-dimensions-6, 24px);
   }
 
   .section {
@@ -164,26 +187,26 @@ const jsonLd = JSON.stringify({
   }
 
   .section-alt {
-    background-color: var(--ss-bg-alt);
+    background-color: var(--ss-color-surface-alt);
   }
 
   .section-title {
     text-align: center;
     font-size: clamp(22px, 3vw, 34px);
-    font-weight: var(--text-weights-bold, 700);
+    font-weight: var(--ss-text-weights-bold, 700);
     letter-spacing: -0.015em;
-    margin-bottom: var(--dimensions-4, 16px);
+    margin-bottom: var(--ss-dimensions-4, 16px);
   }
 
   .section-desc {
     text-align: center;
-    color: var(--ss-muted);
-    font-size: var(--text-sizes-sm, 14px);
+    color: var(--ss-color-muted-foreground);
+    font-size: var(--ss-text-sizes-sm, 14px);
     max-width: 560px;
-    margin: 0 auto var(--dimensions-12, 48px);
-    line-height: var(--text-line-heights-relaxed, 1.625);
+    margin: 0 auto var(--ss-dimensions-12, 48px);
+    line-height: var(--ss-text-line-heights-relaxed, 1.625);
   }
 
-  .accent-blue { color: var(--color-primary); }
-  .accent-cyan { color: var(--color-accent); }
+  .accent-blue { color: var(--ss-color-primary); }
+  .accent-cyan { color: var(--ss-colors-cyan-400); }
 </style>
