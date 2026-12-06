@@ -98,7 +98,7 @@ export const ui = {
     'cta.desc':          'Keel is in active production. You can read the code, open the documentation, or clone it directly. No empty demos.',
     'cta.btn_start':     'Get started now →',
     'cta.btn_github':    'View on GitHub',
-    'cta.btn_community': 'Community',
+    'cta.btn_community': 'Join the Discord',
 
     // FOOTER
     'footer.brand_desc':       'Go framework for REST APIs.',
@@ -107,7 +107,8 @@ export const ui = {
     'footer.docs':             'Documentation',
     'footer.github_core':      'GitHub Core',
     'footer.github_cli':       'GitHub CLI',
-    'footer.community':        'Community',
+    'footer.community':        'Discord',
+    'footer.governance':       'Governance',
     'footer.reference_title':  'Reference',
     'footer.example':          'Practical example',
     'footer.addons_link':      'Addons',
@@ -215,7 +216,7 @@ export const ui = {
     'cta.desc':          'Keel está en producción activa. Puedes leer el código, abrirlo en la documentación o clonarlo directamente. Sin demos vacías.',
     'cta.btn_start':     'Empezar ahora →',
     'cta.btn_github':    'Ver en GitHub',
-    'cta.btn_community': 'Comunidad',
+    'cta.btn_community': 'Únete al Discord',
 
     // FOOTER
     'footer.brand_desc':       'Framework Go para APIs REST.',
@@ -224,7 +225,8 @@ export const ui = {
     'footer.docs':             'Documentación',
     'footer.github_core':      'GitHub Core',
     'footer.github_cli':       'GitHub CLI',
-    'footer.community':        'Comunidad',
+    'footer.community':        'Discord',
+    'footer.governance':       'Gobernanza',
     'footer.reference_title':  'Referencia',
     'footer.example':          'Ejemplo práctico',
     'footer.addons_link':      'Addons',
