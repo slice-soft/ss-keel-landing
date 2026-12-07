@@ -11,7 +11,7 @@ const year = new Date().getFullYear();
     <div class="footer-brand">
       <a href={`/${lang}/`} class="logo">
         <svg width="22" height="22" viewBox="0 0 28 28" fill="none" aria-hidden="true">
-          <rect width="28" height="28" rx="6" fill="var(--color-primary)"/>
+          <rect width="28" height="28" rx="6" fill="var(--ss-color-primary)"/>
           <path d="M7 8h3v5.5L15.5 8H19l-6 6.5L19.5 21H16l-6-6.5V21H7V8z" fill="white"/>
         </svg>
         <span>Keel</span>
@@ -55,16 +55,16 @@ const year = new Date().getFullYear();
 
 <style>
   .footer {
-    border-top: 1px solid var(--ss-border);
-    background: var(--ss-bg-alt);
+    border-top: 1px solid var(--ss-color-border);
+    background: var(--ss-color-surface-alt);
   }
 
   .footer-inner {
     display: grid;
     grid-template-columns: 1fr auto;
-    gap: var(--dimensions-16, 64px);
-    padding-top: var(--dimensions-12, 48px);
-    padding-bottom: var(--dimensions-12, 48px);
+    gap: var(--ss-dimensions-16, 64px);
+    padding-top: var(--ss-dimensions-12, 48px);
+    padding-bottom: var(--ss-dimensions-12, 48px);
   }
 
   .footer-brand { max-width: 280px; }
@@ -72,22 +72,22 @@ const year = new Date().getFullYear();
   .logo {
     display: inline-flex;
     align-items: center;
-    gap: var(--dimensions-2, 8px);
+    gap: var(--ss-dimensions-2, 8px);
     text-decoration: none;
-    color: var(--ss-text);
-    font-weight: var(--text-weights-bold, 700);
-    font-size: var(--text-sizes-base, 16px);
-    margin-bottom: var(--dimensions-3, 12px);
+    color: var(--ss-color-foreground);
+    font-weight: var(--ss-text-weights-bold, 700);
+    font-size: var(--ss-text-sizes-base, 16px);
+    margin-bottom: var(--ss-dimensions-3, 12px);
   }
 
   .brand-desc {
-    font-size: var(--text-sizes-sm, 14px);
-    color: var(--ss-muted);
-    line-height: var(--text-line-heights-relaxed, 1.625);
+    font-size: var(--ss-text-sizes-sm, 14px);
+    color: var(--ss-color-muted-foreground);
+    line-height: var(--ss-text-line-heights-relaxed, 1.625);
   }
 
   .brand-desc a {
-    color: var(--color-primary);
+    color: var(--ss-color-primary);
     text-decoration: none;
   }
 
@@ -95,49 +95,49 @@ const year = new Date().getFullYear();
 
   .footer-links {
     display: flex;
-    gap: var(--dimensions-12, 48px);
+    gap: var(--ss-dimensions-12, 48px);
   }
 
   .link-group {
     display: flex;
     flex-direction: column;
-    gap: var(--dimensions-2, 8px);
+    gap: var(--ss-dimensions-2, 8px);
   }
 
   .group-title {
     font-size: 12px;
-    font-weight: var(--text-weights-semibold, 600);
-    color: var(--ss-text);
+    font-weight: var(--ss-text-weights-semibold, 600);
+    color: var(--ss-color-foreground);
     text-transform: uppercase;
     letter-spacing: 0.06em;
-    margin-bottom: var(--dimensions-1, 4px);
+    margin-bottom: var(--ss-dimensions-1, 4px);
   }
 
   .link-group a {
-    font-size: var(--text-sizes-sm, 14px);
-    color: var(--ss-muted);
+    font-size: var(--ss-text-sizes-sm, 14px);
+    color: var(--ss-color-muted-foreground);
     text-decoration: none;
-    transition: color var(--transitions-durations-short, 100ms);
+    transition: color var(--ss-transitions-durations-short, 100ms);
   }
 
-  .link-group a:hover { color: var(--ss-text); }
+  .link-group a:hover { color: var(--ss-color-foreground); }
 
   .footer-bottom {
-    border-top: 1px solid var(--ss-border);
-    padding: var(--dimensions-4, 16px) 0;
+    border-top: 1px solid var(--ss-color-border);
+    padding: var(--ss-dimensions-4, 16px) 0;
   }
 
   .footer-bottom span {
     font-size: 13px;
-    color: var(--ss-muted);
+    color: var(--ss-color-muted-foreground);
   }
 
   @media (max-width: 768px) {
     .footer-inner {
       grid-template-columns: 1fr;
-      gap: var(--dimensions-8, 32px);
+      gap: var(--ss-dimensions-8, 32px);
     }
-    .footer-links { flex-wrap: wrap; gap: var(--dimensions-6, 24px); }
+    .footer-links { flex-wrap: wrap; gap: var(--ss-dimensions-6, 24px); }
     .footer-brand { max-width: 100%; }
   }
 </style>

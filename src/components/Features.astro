@@ -29,36 +29,36 @@ const t = useTranslations(lang);
   .grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    gap: var(--dimensions-5, 20px);
+    gap: var(--ss-dimensions-5, 20px);
   }
 
   .card {
-    background: var(--ss-bg);
-    border: 1px solid var(--ss-border);
-    border-radius: var(--radius-lg, 12px);
-    padding: var(--dimensions-6, 24px);
-    box-shadow: var(--shadows-card);
-    transition: border-color var(--transitions-durations-medium, 300ms);
+    background: var(--ss-color-background);
+    border: 1px solid var(--ss-color-border);
+    border-radius: var(--ss-radius-lg, 12px);
+    padding: var(--ss-dimensions-6, 24px);
+    box-shadow: var(--ss-shadows-card);
+    transition: border-color var(--ss-transitions-durations-medium, 300ms);
   }
 
-  .card:hover { border-color: rgba(59, 130, 246, 0.3); }
+  .card:hover { border-color: color-mix(in srgb, var(--ss-color-primary) 30%, transparent); }
 
   .icon {
-    color: var(--color-primary);
-    margin-bottom: var(--dimensions-4, 16px);
+    color: var(--ss-color-primary);
+    margin-bottom: var(--ss-dimensions-4, 16px);
   }
 
   h3 {
-    font-size: var(--text-sizes-base, 16px);
-    font-weight: var(--text-weights-semibold, 600);
-    color: var(--ss-text);
-    margin-bottom: var(--dimensions-2, 8px);
+    font-size: var(--ss-text-sizes-base, 16px);
+    font-weight: var(--ss-text-weights-semibold, 600);
+    color: var(--ss-color-foreground);
+    margin-bottom: var(--ss-dimensions-2, 8px);
   }
 
   p {
-    font-size: var(--text-sizes-sm, 14px);
-    color: var(--ss-muted);
-    line-height: var(--text-line-heights-relaxed, 1.625);
+    font-size: var(--ss-text-sizes-sm, 14px);
+    color: var(--ss-color-muted-foreground);
+    line-height: var(--ss-text-line-heights-relaxed, 1.625);
   }
 
   @media (max-width: 900px) {

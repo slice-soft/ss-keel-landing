@@ -30,7 +30,7 @@ const t = useTranslations(lang);
         ))}
       </ul>
 
-      <a href={`https://docs.keel-go.dev/${lang}/cli/overview/`} class="btn-cli">{t('cli.cta')}</a>
+      <ss-button href={`https://docs.keel-go.dev/${lang}/cli/overview/`} appearance="outline" color="primary" label={t('cli.cta')}></ss-button>
     </div>
 
     <div class="terminal">
@@ -65,84 +65,69 @@ const t = useTranslations(lang);
   .cli-layout {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: var(--dimensions-16, 64px);
+    gap: var(--ss-dimensions-16, 64px);
     align-items: center;
   }
 
   .eyebrow {
-    font-size: var(--text-sizes-sm, 14px);
-    font-weight: var(--text-weights-medium, 500);
-    color: var(--color-primary);
+    font-size: var(--ss-text-sizes-sm, 14px);
+    font-weight: var(--ss-text-weights-medium, 500);
+    color: var(--ss-color-primary);
     letter-spacing: 0.05em;
     text-transform: uppercase;
-    margin-bottom: var(--dimensions-4, 16px);
+    margin-bottom: var(--ss-dimensions-4, 16px);
   }
 
   h2 {
     font-size: clamp(28px, 4vw, 42px);
-    font-weight: var(--text-weights-bold, 700);
+    font-weight: var(--ss-text-weights-bold, 700);
     letter-spacing: -0.025em;
-    line-height: var(--text-line-heights-tight, 1.2);
-    margin-bottom: var(--dimensions-5, 20px);
-    color: var(--ss-text);
+    line-height: var(--ss-text-line-heights-tight, 1.2);
+    margin-bottom: var(--ss-dimensions-5, 20px);
+    color: var(--ss-color-foreground);
   }
 
   .cli-desc {
-    font-size: var(--text-sizes-base, 16px);
-    color: var(--ss-muted);
-    line-height: var(--text-line-heights-relaxed, 1.625);
-    margin-bottom: var(--dimensions-6, 24px);
+    font-size: var(--ss-text-sizes-base, 16px);
+    color: var(--ss-color-muted-foreground);
+    line-height: var(--ss-text-line-heights-relaxed, 1.625);
+    margin-bottom: var(--ss-dimensions-6, 24px);
   }
 
   .cli-feature-list {
     list-style: none;
     display: flex;
     flex-direction: column;
-    gap: var(--dimensions-3, 12px);
-    margin-bottom: var(--dimensions-8, 32px);
+    gap: var(--ss-dimensions-3, 12px);
+    margin-bottom: var(--ss-dimensions-8, 32px);
   }
 
   .cli-feature-list li {
     display: flex;
     align-items: center;
-    gap: var(--dimensions-2, 8px);
-    font-size: var(--text-sizes-sm, 14px);
-    color: var(--ss-muted);
+    gap: var(--ss-dimensions-2, 8px);
+    font-size: var(--ss-text-sizes-sm, 14px);
+    color: var(--ss-color-muted-foreground);
   }
 
   .cli-feature-list svg { color: #22c55e; flex-shrink: 0; }
 
   .cli-feature-list code {
-    font-family: var(--text-fonts-mono, ui-monospace, monospace);
+    font-family: var(--ss-text-fonts-mono, ui-monospace, monospace);
     font-size: 12px;
-    background: var(--ss-card);
-    border: 1px solid var(--ss-border);
+    background: var(--ss-color-card);
+    border: 1px solid var(--ss-color-border);
     padding: 1px 6px;
-    border-radius: var(--radius-sm, 4px);
+    border-radius: var(--ss-radius-sm, 4px);
   }
 
-  .btn-cli {
-    display: inline-flex;
-    align-items: center;
-    padding: 10px 20px;
-    border-radius: var(--radius-base, 8px);
-    font-size: var(--text-sizes-sm, 14px);
-    font-weight: var(--text-weights-medium, 500);
-    text-decoration: none;
-    border: 1px solid var(--color-primary);
-    color: var(--color-primary);
-    transition: all var(--transitions-durations-short, 100ms);
-  }
 
-  .btn-cli:hover {
-    background: rgba(59, 130, 246, 0.08);
-  }
 
   /* ── Terminal ── */
   .terminal {
     background: #0d1117;
-    border: 1px solid var(--ss-border);
-    border-radius: var(--radius-lg, 12px);
+    border: 1px solid var(--ss-color-border);
+    border-radius: var(--ss-radius-lg, 12px);
     overflow: hidden;
     box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
   }
@@ -169,12 +154,12 @@ const t = useTranslations(lang);
     margin-left: 6px;
     font-size: 12px;
     color: #94a3b8;
-    font-family: var(--text-fonts-mono, ui-monospace, monospace);
+    font-family: var(--ss-text-fonts-mono, ui-monospace, monospace);
   }
 
   .terminal-body {
     padding: 20px 24px;
-    font-family: var(--text-fonts-mono, ui-monospace, monospace);
+    font-family: var(--ss-text-fonts-mono, ui-monospace, monospace);
     font-size: 13px;
     line-height: 1.8;
   }

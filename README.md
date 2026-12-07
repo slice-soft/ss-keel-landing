@@ -19,6 +19,8 @@ Landing page for [keel-go.dev](https://keel-go.dev) — the main website for the
 ## Local Development
 
 ```bash
+# @slice-soft packages come from GitHub Packages: needs a token with read:packages
+export NODE_AUTH_TOKEN=$(gh auth token)
 npm install
 npm run dev
 ```

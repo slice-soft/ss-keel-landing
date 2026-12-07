@@ -9,6 +9,8 @@ For the general commit flow, PR process, and governance, see the [ss-community C
 ## Local Setup
 
 ```bash
+# @slice-soft packages come from GitHub Packages: needs a token with read:packages
+export NODE_AUTH_TOKEN=$(gh auth token)
 npm install
 npm run dev      # http://localhost:4321
 npm run build    # outputs to dist/
