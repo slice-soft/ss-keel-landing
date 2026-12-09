@@ -6,185 +6,57 @@ const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 ---
 
-<header class="nav">
-  <div class="container nav-inner">
-    <a href={`/${lang}/`} class="logo">
-      <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
-        <rect width="28" height="28" rx="6" fill="var(--ss-color-primary)"/>
-        <path d="M7 8h3v5.5L15.5 8H19l-6 6.5L19.5 21H16l-6-6.5V21H7V8z" fill="white"/>
-      </svg>
-      <span>Keel</span>
-    </a>
+<!-- ss-header: sticky bar; below md the links move into a drawer. ss-theme-toggle keeps the choice under "keel-theme". -->
+<ss-header class="nav" sticky menu-label={t('nav.menu')}>
+  <a slot="brand" href={`/${lang}/`} class="logo">
+    <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+      <rect width="28" height="28" rx="6" fill="var(--ss-color-primary)"/>
+      <path d="M7 8h3v5.5L15.5 8H19l-6 6.5L19.5 21H16l-6-6.5V21H7V8z" fill="white"/>
+    </svg>
+    <span>Keel</span>
+  </a>
 
-    <nav class="nav-links">
-      <a href="#features">{t('nav.features')}</a>
-      <a href="#architecture">{t('nav.architecture')}</a>
-      <a href="#addons">{t('nav.addons')}</a>
-      <a href="#cli">{t('nav.cli')}</a>
-      <a href="https://github.com/slice-soft/ss-keel-core" target="_blank" rel="noopener noreferrer">
-        <GitHub size={15} />
-        GitHub
-      </a>
-    </nav>
+  <ss-nav accessibility-label={t('nav.menu')}>
+    <ss-nav-item href="#features" label={t('nav.features')}></ss-nav-item>
+    <ss-nav-item href="#architecture" label={t('nav.architecture')}></ss-nav-item>
+    <ss-nav-item href="#addons" label={t('nav.addons')}></ss-nav-item>
+    <ss-nav-item href="#cli" label={t('nav.cli')}></ss-nav-item>
+    <ss-nav-item href="https://github.com/slice-soft/ss-keel-core" label="GitHub"><span slot="icon"><GitHub size={15} /></span></ss-nav-item>
+  </ss-nav>
 
-    <div class="nav-actions">
-      <ss-button href={`https://docs.keel-go.dev/${lang}/`} color="primary" size="sm" label={t('nav.docs')}></ss-button>
+  <ss-button slot="actions" class="nav-docs" href={`https://docs.keel-go.dev/${lang}/`} color="primary" size="sm" label={t('nav.docs')}></ss-button>
 
-      <div class="lang-switcher" role="group" aria-label="Language">
-        {LANGUAGES_KEYS.map(l => (
-          <a
-            href={getLocalizedPathname(Astro.url.pathname, l)}
-            class:list={['lang-btn', { 'lang-btn--active': l === lang }]}
-            aria-current={l === lang ? 'page' : undefined}
-          >
-            {l.toUpperCase()}
-          </a>
-        ))}
-      </div>
+  <ss-button-group slot="actions" class="lang-switcher" value={lang} attached size="xs" accessibility-label="Language">
+    {LANGUAGES_KEYS.map((l) => (
+      <ss-button value={l} href={getLocalizedPathname(Astro.url.pathname, l)} appearance="ghost" color={l === lang ? 'primary' : 'default'} label={l.toUpperCase()}></ss-button>
+    ))}
+  </ss-button-group>
 
-      <button class="theme-toggle is-dark" id="theme-toggle" aria-label={t('nav.toggle_theme')}>
-        <svg class="icon-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="12" cy="12" r="4"/>
-          <line x1="12" y1="2" x2="12" y2="4"/><line x1="12" y1="20" x2="12" y2="22"/>
-          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
-          <line x1="2" y1="12" x2="4" y2="12"/><line x1="20" y1="12" x2="22" y2="12"/>
-          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
-        </svg>
-        <svg class="icon-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
-        </svg>
-      </button>
-    </div>
-  </div>
-</header>
-
-<script>
-  const toggle = document.getElementById('theme-toggle')
-  const html   = document.documentElement
-  function sync() {
-    const dark = html.dataset.theme !== 'light'
-    toggle?.classList.toggle('is-dark', dark)
-  }
-  toggle?.addEventListener('click', () => {
-    const next = html.dataset.theme === 'light' ? 'dark' : 'light'
-    html.dataset.theme = next
-    localStorage.setItem('keel-theme', next)
-    sync()
-  })
-  sync()
-</script>
+  <ss-theme-toggle slot="actions" storage-key="keel-theme" accessibility-label={t('nav.toggle_theme')}></ss-theme-toggle>
+</ss-header>
 
 <style>
   .nav {
-    position: sticky;
-    top: 0;
+    --ss-header-max-width: 1100px;
+    --ss-header-padding-x: 24px;
+    --ss-header-gap: 32px;
+    --ss-header-actions-gap: 12px;
+    --ss-header-background-opacity: 0.85;
     z-index: 100;
-    background: rgba(13, 17, 23, 0.85);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-    border-bottom: 1px solid var(--ss-color-border);
-    transition: background-color var(--ss-transitions-durations-medium, 300ms);
   }
 
-  :global([data-theme="light"]) .nav {
-    background: rgba(255, 255, 255, 0.9);
-  }
-
-  .nav-inner {
-    display: flex;
-    align-items: center;
-    height: 64px;
-    gap: var(--ss-dimensions-8, 32px);
-  }
+  .nav > ss-nav { margin-right: auto; }
+  @media (max-width: 480px) { .nav-docs { display: none; } }
 
   .logo {
     display: flex;
     align-items: center;
-    gap: var(--ss-dimensions-2, 8px);
+    gap: 8px;
     text-decoration: none;
     color: var(--ss-color-foreground);
-    font-weight: var(--ss-text-weights-bold, 700);
-    font-size: var(--ss-text-sizes-lg, 18px);
-    flex-shrink: 0;
+    font-weight: 700;
+    font-size: 18px;
   }
 
-  .nav-links {
-    display: flex;
-    align-items: center;
-    gap: var(--ss-dimensions-6, 24px);
-    flex: 1;
-  }
-
-  .nav-links a {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    color: var(--ss-color-muted-foreground);
-    text-decoration: none;
-    font-size: var(--ss-text-sizes-sm, 14px);
-    transition: color var(--ss-transitions-durations-short, 100ms);
-  }
-
-  .nav-links a:hover { color: var(--ss-color-foreground); }
-
-  .nav-actions {
-    display: flex;
-    align-items: center;
-    gap: var(--ss-dimensions-3, 12px);
-    margin-left: auto;
-    flex-shrink: 0;
-  }
-
-
-
-  .lang-switcher {
-    display: flex;
-    align-items: center;
-    gap: 2px;
-    background: var(--ss-color-card);
-    border: 1px solid var(--ss-color-border);
-    border-radius: var(--ss-radius-base, 8px);
-    padding: 3px;
-  }
-
-  .lang-btn {
-    font-size: 12px;
-    font-weight: var(--ss-text-weights-semibold, 600);
-    color: var(--ss-color-muted-foreground);
-    text-decoration: none;
-    padding: 3px 8px;
-    border-radius: 5px;
-    letter-spacing: 0.04em;
-    transition: all var(--ss-transitions-durations-short, 100ms);
-  }
-
-  .lang-btn:hover { color: var(--ss-color-foreground); }
-
-  .lang-btn--active {
-    background: var(--ss-color-primary);
-    color: #fff;
-  }
-
-  .lang-btn--active:hover { color: #fff; }
-
-  .theme-toggle {
-    all: unset;
-    cursor: pointer;
-    color: var(--ss-color-muted-foreground);
-    display: flex;
-    align-items: center;
-    padding: 4px;
-    border-radius: var(--ss-radius-sm, 4px);
-    transition: color var(--ss-transitions-durations-short, 100ms);
-  }
-
-  .theme-toggle:hover { color: var(--ss-color-foreground); }
-
-  .icon-sun, .icon-moon { display: none; }
-  .theme-toggle.is-dark .icon-sun  { display: block; }
-  .theme-toggle:not(.is-dark) .icon-moon { display: block; }
-
-  @media (max-width: 768px) {
-    .nav-links { display: none; }
-  }
+  .lang-switcher { flex-shrink: 0; --ss-button-font-size: 12px; padding: 3px; border: 1px solid var(--ss-color-border); border-radius: 8px; background: var(--ss-color-card); }
 </style>
