@@ -7,6 +7,7 @@ export const ui = {
     'nav.cli':          'CLI',
     'nav.docs':         'Documentation',
     'nav.toggle_theme': 'Toggle theme',
+    'nav.menu': 'Menu',
 
     // HERO
     'hero.eyebrow':      'Go Framework · Open Source',
@@ -125,6 +126,7 @@ export const ui = {
     'nav.cli':          'CLI',
     'nav.docs':         'Documentación',
     'nav.toggle_theme': 'Cambiar tema',
+    'nav.menu': 'Menú',
 
     // HERO
     'hero.eyebrow':      'Framework Go · Open Source',
