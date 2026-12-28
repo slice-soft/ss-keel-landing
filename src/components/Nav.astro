@@ -26,23 +26,17 @@ const t = useTranslations(lang);
 
   <ss-button slot="actions" class="nav-docs" href={`https://docs.keel-go.dev/${lang}/`} color="primary" size="sm" label={t('nav.docs')}></ss-button>
 
-  <ss-button-group slot="actions" class="lang-switcher" value={lang} attached size="xs" accessibility-label="Language">
-    {LANGUAGES_KEYS.map((l) => (
-      <ss-button value={l} href={getLocalizedPathname(Astro.url.pathname, l)} appearance="ghost" color={l === lang ? 'primary' : 'default'} label={l.toUpperCase()}></ss-button>
-    ))}
-  </ss-button-group>
+  <ss-language-switcher slot="actions" current={lang} accessibility-label="Language" languages={JSON.stringify(
+    LANGUAGES_KEYS.map((l) => ({ code: l, label: l.toUpperCase(), href: getLocalizedPathname(Astro.url.pathname, l) }))
+  )}></ss-language-switcher>
 
   <ss-theme-toggle slot="actions" storage-key="keel-theme" accessibility-label={t('nav.toggle_theme')}></ss-theme-toggle>
 </ss-header>
 
 <style>
   .nav {
-    /* Layout config; presets: https://github.com/slice-soft/ss-stencil-web-components-lib/issues/154 */
+    /* Layout config: the bar lines up with the page's 1100px .container. */
     --ss-header-max-width: 1100px;
-    --ss-header-padding-x: 24px;
-    --ss-header-gap: 32px;
-    --ss-header-actions-gap: 12px;
-    --ss-header-background-opacity: 0.85;
     z-index: 100;
   }
 
@@ -58,7 +52,4 @@ const t = useTranslations(lang);
     font-weight: 700;
     font-size: 18px;
   }
-
-  /* Until https://github.com/slice-soft/ss-stencil-web-components-lib/issues/153 */
-  .lang-switcher { flex-shrink: 0; --ss-button-font-size: 12px; padding: 3px; border: 1px solid var(--ss-color-border); border-radius: 8px; background: var(--ss-color-card); }
 </style>
