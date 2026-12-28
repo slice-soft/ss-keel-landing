@@ -125,17 +125,17 @@ const jsonLd = JSON.stringify({
     padding: 0;
   }
 
-  /* Keel brand on top of the design system: blue primary and Inter, in both themes.
+  /* Site choices on top of the design system's default (SliceSoft) brand: Inter as typeface and
+     brand.primary as the action color in both themes (v3's primary is a darker step).
      Moves to a `keel` brand in ss-design-system once it exists. */
   :root,
   [data-theme] {
-    --ss-text-fonts-sans: Inter, ui-sans-serif, system-ui, -apple-system, sans-serif;
-    --ss-text-fonts-display: var(--ss-text-fonts-sans);
-    --ss-color-primary: #3b82f6;
-    --ss-color-primary-hover: #2563eb;
-    --ss-color-primary-text: #3b82f6;
-    --ss-color-primary-foreground: #ffffff;
-    --ss-color-ring: #3b82f6;
+    --ss-type-family-sans: Inter, ui-sans-serif, system-ui, -apple-system, sans-serif;
+    --ss-type-family-display: var(--ss-type-family-sans);
+    --ss-color-primary: var(--ss-brand-primary);
+    --ss-color-primary-hover: var(--ss-brand-primary-hover);
+    --ss-color-primary-text: var(--ss-brand-primary);
+    --ss-color-ring: var(--ss-brand-primary);
   }
 
   :root,
@@ -167,7 +167,7 @@ const jsonLd = JSON.stringify({
   body {
     background-color: var(--ss-color-background);
     color: var(--ss-color-foreground);
-    font-family: var(--ss-text-fonts-sans);
+    font-family: var(--ss-type-family-sans);
     line-height: var(--ss-text-line-heights-normal, 1.5);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
