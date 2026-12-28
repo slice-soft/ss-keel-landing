@@ -37,6 +37,7 @@ const t = useTranslations(lang);
 
 <style>
   .nav {
+    /* Layout config; presets: https://github.com/slice-soft/ss-stencil-web-components-lib/issues/154 */
     --ss-header-max-width: 1100px;
     --ss-header-padding-x: 24px;
     --ss-header-gap: 32px;
@@ -58,5 +59,6 @@ const t = useTranslations(lang);
     font-size: 18px;
   }
 
+  /* Until https://github.com/slice-soft/ss-stencil-web-components-lib/issues/153 */
   .lang-switcher { flex-shrink: 0; --ss-button-font-size: 12px; padding: 3px; border: 1px solid var(--ss-color-border); border-radius: 8px; background: var(--ss-color-card); }
 </style>

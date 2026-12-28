@@ -97,7 +97,7 @@ const jsonLd = JSON.stringify({
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&display=swap" />
 
 
     <!-- Anti-FOUC -->
@@ -125,42 +125,12 @@ const jsonLd = JSON.stringify({
     padding: 0;
   }
 
-  /* Site choices on top of the design system's default (SliceSoft) brand: Inter as typeface and
-     brand.primary as the action color in both themes (v3's primary is a darker step).
-     Moves to a `keel` brand in ss-design-system once it exists. */
-  :root,
-  [data-theme] {
-    --ss-type-family-sans: Inter, ui-sans-serif, system-ui, -apple-system, sans-serif;
-    --ss-type-family-display: var(--ss-type-family-sans);
-    --ss-color-primary: var(--ss-brand-primary);
-    --ss-color-primary-hover: var(--ss-brand-primary-hover);
-    --ss-color-primary-text: var(--ss-brand-primary);
-    --ss-color-ring: var(--ss-brand-primary);
-  }
-
-  :root,
-  [data-theme="dark"] {
-    --ss-color-background:      #0d1117;
-    --ss-color-surface-alt:  #0f1724;
-    --ss-color-card:    #111827;
-    --ss-color-border:  rgba(255, 255, 255, 0.07);
-    --ss-color-foreground:    #f1f5f9;
-    --ss-color-muted-foreground:   #94a3b8;
-    color-scheme: dark;
-  }
-
-  [data-theme="light"] {
-    --ss-color-background:      #ffffff;
-    --ss-color-surface-alt:  var(--ss-colors-gray-50, #f8fafc);
-    --ss-color-card:    #ffffff;
-    --ss-color-border:  rgba(0, 0, 0, 0.08);
-    --ss-color-foreground:    var(--ss-colors-gray-900, #0f172a);
-    --ss-color-muted-foreground:   var(--ss-colors-gray-500, #64748b);
-    color-scheme: light;
-  }
-
   /* Hide web components until they upgrade, so they never flash unstyled. */
   :not(:defined):not(slot-fb) { visibility: hidden; }
+
+  :root,
+  [data-theme="dark"] { color-scheme: dark; }
+  [data-theme="light"] { color-scheme: light; }
 
   html { scroll-behavior: smooth; }
 
