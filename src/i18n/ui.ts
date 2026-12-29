@@ -8,6 +8,8 @@ export const ui = {
     'nav.docs':         'Documentation',
     'nav.toggle_theme': 'Toggle theme',
     'nav.menu': 'Menu',
+    'nav.close': 'Close',
+    'nav.language': 'Language',
 
     // HERO
     'hero.eyebrow':      'Go Framework · Open Source',
@@ -127,6 +129,8 @@ export const ui = {
     'nav.docs':         'Documentación',
     'nav.toggle_theme': 'Cambiar tema',
     'nav.menu': 'Menú',
+    'nav.close': 'Cerrar',
+    'nav.language': 'Idioma',
 
     // HERO
     'hero.eyebrow':      'Framework Go · Open Source',

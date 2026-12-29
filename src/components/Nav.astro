@@ -7,7 +7,7 @@ const t = useTranslations(lang);
 ---
 
 <!-- ss-header: sticky bar; below md the links move into a drawer. ss-theme-toggle keeps the choice under "keel-theme". -->
-<ss-header class="nav" sticky menu-label={t('nav.menu')}>
+<ss-header class="nav" sticky menu-label={t('nav.menu')} close-label={t('nav.close')}>
   <a slot="brand" href={`/${lang}/`} class="logo">
     <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
       <rect width="28" height="28" rx="6" fill="var(--ss-color-primary)"/>
@@ -22,11 +22,12 @@ const t = useTranslations(lang);
     <ss-nav-item href="#addons" label={t('nav.addons')}></ss-nav-item>
     <ss-nav-item href="#cli" label={t('nav.cli')}></ss-nav-item>
     <ss-nav-item href="https://github.com/slice-soft/ss-keel-core" label="GitHub"><span slot="icon"><GitHub size={15} /></span></ss-nav-item>
+    <ss-nav-item class="nav-docs-item" href={`https://docs.keel-go.dev/${lang}/`} label={t('nav.docs')}></ss-nav-item>
   </ss-nav>
 
   <ss-button slot="actions" class="nav-docs" href={`https://docs.keel-go.dev/${lang}/`} color="primary" size="sm" label={t('nav.docs')}></ss-button>
 
-  <ss-language-switcher slot="actions" current={lang} accessibility-label="Language" languages={JSON.stringify(
+  <ss-language-switcher slot="actions" current={lang} accessibility-label={t('nav.language')} languages={JSON.stringify(
     LANGUAGES_KEYS.map((l) => ({ code: l, label: l.toUpperCase(), href: getLocalizedPathname(Astro.url.pathname, l) }))
   )}></ss-language-switcher>
 
@@ -41,7 +42,9 @@ const t = useTranslations(lang);
   }
 
   .nav > ss-nav { margin-right: auto; }
+  /* Below 480px the Documentation button gives way to an item in the menu. */
   @media (max-width: 480px) { .nav-docs { display: none; } }
+  @media (min-width: 481px) { .nav-docs-item { display: none; } }
 
   .logo {
     display: flex;
