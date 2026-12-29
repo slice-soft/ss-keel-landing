@@ -10,7 +10,7 @@
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.6",
-    "@slice-soft/ss-design-system": "^3.1.2",
+    "@slice-soft/ss-design-system": "^3.2.0",
     "@slice-soft/ss-stencil-web-components-lib": "^0.8.13",
     "astro": "^7.4.13"
   }
