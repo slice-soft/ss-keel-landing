@@ -153,10 +153,8 @@ const t = useTranslations(lang);
   }
 
   /* Category colors are the site's own; these keep their text readable on the light theme. */
-  :global([data-theme="light"]) .badge-purple { color: #7e22ce; }
-  :global([data-theme="light"]) .badge-green { color: #15803d; }
-
-  /* Category colors are the site's own; these keep their text readable on the light theme. */
-  :global([data-theme="light"]) .layer-purple .layer-label { color: #7e22ce; }
-  :global([data-theme="light"]) .layer-green .layer-label { color: #15803d; }
+  :global([data-theme="light"]) .badge-purple { color: #7e22ce; } /* categorical, no palette token */
+  :global([data-theme="light"]) .badge-green { color: var(--ss-colors-green-700); }
+  :global([data-theme="light"]) .layer-purple .layer-label { color: #7e22ce; } /* categorical, no palette token */
+  :global([data-theme="light"]) .layer-green .layer-label { color: var(--ss-colors-green-700); }
 </style>

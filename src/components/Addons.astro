@@ -140,11 +140,11 @@ const t = useTranslations(lang);
   @media (max-width: 540px) { .grid { grid-template-columns: 1fr; } }
 
   /* Category colors are the site's own; these keep their text readable on the light theme. */
-  :global([data-theme="light"]) .cat-purple { color: #7e22ce; }
-  :global([data-theme="light"]) .cat-red { color: #b91c1c; }
-  :global([data-theme="light"]) .cat-orange { color: #c2410c; }
-  :global([data-theme="light"]) .cat-yellow { color: #a16207; }
-  :global([data-theme="light"]) .cat-green { color: #15803d; }
-  :global([data-theme="light"]) .cat-pink { color: #be185d; }
-  :global([data-theme="light"]) .cat-teal { color: #0f766e; }
+  :global([data-theme="light"]) .cat-purple { color: #7e22ce; } /* categorical, no palette token */
+  :global([data-theme="light"]) .cat-red { color: var(--ss-colors-red-700); }
+  :global([data-theme="light"]) .cat-orange { color: var(--ss-colors-orange-700); }
+  :global([data-theme="light"]) .cat-yellow { color: #a16207; } /* categorical, no palette token */
+  :global([data-theme="light"]) .cat-green { color: var(--ss-colors-green-700); }
+  :global([data-theme="light"]) .cat-pink { color: var(--ss-colors-pink-700); }
+  :global([data-theme="light"]) .cat-teal { color: #0f766e; } /* categorical, no palette token */
 </style>
