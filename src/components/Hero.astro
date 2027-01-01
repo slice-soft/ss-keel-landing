@@ -35,7 +35,7 @@ const t = useTranslations(lang);
         </div>
         <pre class="code-body"><span class="c-keyword">func</span> <span class="c-fn">main</span>() &#123;
   app := core.<span class="c-fn">New</span>(core.KConfig&#123;
-    Port:        <span class="c-num">3000</span>,
+    Port:        <span class="c-num">7331</span>,
     ServiceName: <span class="c-str">"my-api"</span>,
     Env:         <span class="c-str">"development"</span>,
     Docs: core.DocsConfig&#123;
@@ -44,8 +44,8 @@ const t = useTranslations(lang);
     &#125;,
   &#125;)
 
-  app.<span class="c-fn">Use</span>(&amp;users.Module&#123;&#125;)
-  app.<span class="c-fn">Use</span>(&amp;products.Module&#123;&#125;)
+  app.<span class="c-fn">Use</span>(users.<span class="c-fn">NewModule</span>(logger))
+  app.<span class="c-fn">Use</span>(products.<span class="c-fn">NewModule</span>(logger, db))
 
   log.<span class="c-fn">Fatal</span>(app.<span class="c-fn">Listen</span>())
 &#125;</pre>
@@ -58,17 +58,17 @@ const t = useTranslations(lang);
           <span class="dot green"></span>
           <span class="file-name">controller.go</span>
         </div>
-        <pre class="code-body"><span class="c-keyword">func</span> (c *UsersController) <span class="c-fn">Routes</span>() []core.Route &#123;
-  <span class="c-keyword">return</span> []core.Route&#123;
-    core.<span class="c-fn">GET</span>(<span class="c-str">"/users"</span>, c.FindAll).
+        <pre class="code-body"><span class="c-keyword">func</span> (c *UsersController) <span class="c-fn">Routes</span>() []httpx.Route &#123;
+  <span class="c-keyword">return</span> []httpx.Route&#123;
+    httpx.<span class="c-fn">GET</span>(<span class="c-str">"/users"</span>, c.FindAll).
       <span class="c-fn">Tag</span>(<span class="c-str">"users"</span>).
       <span class="c-fn">Describe</span>(<span class="c-str">"List users"</span>).
-      <span class="c-fn">WithResponse</span>(core.<span class="c-fn">WithResponse</span>[UserDTO](<span class="c-num">200</span>)),
+      <span class="c-fn">WithResponse</span>(httpx.<span class="c-fn">WithResponse</span>[UserDTO](<span class="c-num">200</span>)),
 
-    core.<span class="c-fn">POST</span>(<span class="c-str">"/users"</span>, c.Create).
+    httpx.<span class="c-fn">POST</span>(<span class="c-str">"/users"</span>, c.Create).
       <span class="c-fn">Tag</span>(<span class="c-str">"users"</span>).
-      <span class="c-fn">WithBody</span>(core.<span class="c-fn">WithBody</span>[CreateUserDTO]()).
-      <span class="c-fn">WithResponse</span>(core.<span class="c-fn">WithResponse</span>[UserDTO](<span class="c-num">201</span>)),
+      <span class="c-fn">WithBody</span>(httpx.<span class="c-fn">WithBody</span>[CreateUserDTO]()).
+      <span class="c-fn">WithResponse</span>(httpx.<span class="c-fn">WithResponse</span>[UserDTO](<span class="c-num">201</span>)),
   &#125;
 &#125;</pre>
       </div>
